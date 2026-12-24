@@ -70,6 +70,9 @@ class BunnyBrain(
 
         tryMath(text)?.let { return it }
 
+        // Checked before capabilities so that "nima qilay?" is not mistaken for "nima qila olasan?".
+        if (asksBored(text)) return bored()
+
         if (asksBunnyIdentity(text)) return identity()
         if (asksCapabilities(text)) return capabilities()
         if (asksAboutOffline(text)) return aboutOffline()
@@ -88,7 +91,6 @@ class BunnyBrain(
         if (asksStory(text)) return story()
         if (asksPoem(text)) return poem()
         if (asksMotivation(text)) return motivation()
-        if (asksBored(text)) return bored()
         if (asksRandom(text)) return randomReply(text)
         if (asksLove(text)) return loveReply()
         if (asksRude(text)) return rudeReply()

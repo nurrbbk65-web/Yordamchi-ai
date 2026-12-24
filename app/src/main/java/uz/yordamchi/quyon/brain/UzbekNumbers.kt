@@ -47,7 +47,6 @@ object UzbekNumbers {
         val negative = value < 0
         var n = if (negative) -value else value
         val sb = StringBuilder()
-        if (negative) sb.append("minus ")
 
         val milliard = n / 1_000_000_000L
         n %= 1_000_000_000L
@@ -69,7 +68,8 @@ object UzbekNumbers {
             if (sb.isNotEmpty()) sb.append(' ')
             sb.append(groupWords(n.toInt()))
         }
-        return sb.toString()
+        val body = sb.toString()
+        return if (negative) "minus $body" else body
     }
 
     /** 1..999 */
