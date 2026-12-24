@@ -1,8 +1,8 @@
-package uz.yordamchi.quyon.gl
+package uz.yordamchi.quyon.bunny
 
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Moods that drive the 3D bunny animation. */
+/** Moods that drive the bunny animation. */
 enum class BunnyMood {
     IDLE,
     LISTENING,
@@ -12,8 +12,8 @@ enum class BunnyMood {
 }
 
 /**
- * Thread-safe bridge between the chat logic (main thread) and the OpenGL
- * render thread.
+ * Thread-safe bridge between the chat logic (main thread) and the Compose
+ * animation loop that draws the bunny.
  */
 class BunnyController {
 

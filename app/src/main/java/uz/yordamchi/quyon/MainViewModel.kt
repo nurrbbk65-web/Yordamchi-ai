@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import uz.yordamchi.quyon.brain.BunnyBrain
-import uz.yordamchi.quyon.gl.BunnyController
-import uz.yordamchi.quyon.gl.BunnyMood
+import uz.yordamchi.quyon.bunny.BunnyController
+import uz.yordamchi.quyon.bunny.BunnyMood
 import uz.yordamchi.quyon.voice.ListeningManager
 import uz.yordamchi.quyon.voice.SpeechEngine
 import uz.yordamchi.quyon.voice.TtsStatus
@@ -38,7 +38,7 @@ data class UiState(
 
 /**
  * Holds the whole conversation state. It wires together the offline
- * [BunnyBrain], the 3D bunny ([BunnyController]), the TTS [SpeechEngine] and
+ * [BunnyBrain], the animated bunny ([BunnyController]), the TTS [SpeechEngine] and
  * the speech recognizer ([ListeningManager]).
  */
 class MainViewModel(application: Application) : AndroidViewModel(application),

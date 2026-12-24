@@ -10,7 +10,7 @@ import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
-import uz.yordamchi.quyon.gl.BunnyController
+import uz.yordamchi.quyon.bunny.BunnyController
 import java.util.Locale
 
 /**

@@ -77,7 +77,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -88,7 +87,6 @@ import kotlinx.coroutines.delay
 import uz.yordamchi.quyon.MainViewModel
 import uz.yordamchi.quyon.Phase
 import uz.yordamchi.quyon.UiState
-import uz.yordamchi.quyon.gl.BunnyGLView
 
 private val SUGGESTIONS = listOf(
     "Salom",
@@ -105,16 +103,10 @@ fun HomeScreen(vm: MainViewModel = viewModel()) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val state by vm.uiState.collectAsStateWithLifecycle()
 
-    val glView = remember { BunnyGLView(context, vm.bunnyController) }
-
     DisposableEffect(lifecycleOwner, vm) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_RESUME -> {
-                    glView.onResume()
-                    vm.onAppForegrounded()
-                }
-                Lifecycle.Event.ON_PAUSE -> glView.onPause()
+                Lifecycle.Event.ON_RESUME -> vm.onAppForegrounded()
                 Lifecycle.Event.ON_STOP -> vm.onAppBackgrounded()
                 else -> Unit
             }
@@ -164,10 +156,7 @@ fun HomeScreen(vm: MainViewModel = viewModel()) {
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        AndroidView(
-            factory = { glView },
-            modifier = Modifier.fillMaxSize()
-        )
+        HoloBackground(modifier = Modifier.fillMaxSize())
 
         Column(
             modifier = Modifier
@@ -183,7 +172,13 @@ fun HomeScreen(vm: MainViewModel = viewModel()) {
                 onSettings = { showSettings = true }
             )
 
-            Spacer(Modifier.weight(1f))
+            BunnyStage(
+                controller = vm.bunnyController,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(vertical = 2.dp)
+            )
 
             ReplyBubble(state = state, onReplay = { vm.replayLast() })
 
