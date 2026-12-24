@@ -654,7 +654,7 @@ class BunnyBrain(
         }
         val n = random.nextInt(1, 101)
         val speech = "Men bir dan yuz gacha tasodifiy son tanladim: ${UzbekNumbers.words(n.toLong())}."
-        return reply("Tasodifiy son: $n.", "random", speech = speech)
+        return reply("Tasodifiy son: $n", "random", speech = speech)
     }
 
     private fun asksLove(t: String): Boolean =
