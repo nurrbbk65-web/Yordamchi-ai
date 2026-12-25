@@ -467,7 +467,7 @@ private fun DrawScope.drawSpeakingWaves(st: BunnyAnimState) {
 private fun DrawScope.drawThinkingBubbles(st: BunnyAnimState) {
     if (st.mood != BunnyMood.THINKING) return
     val pulse = 1f + 0.05f * sin(st.time * 3.6f)
-    val bubbles = listOf(Triple(274f, 104f, 8f), Triple(296f, 80f, 12f), Triple(322f, 50f, 17f))
+    val bubbles = listOf(Triple(288f, 108f, 7f), Triple(306f, 84f, 11f), Triple(326f, 54f, 15f))
     bubbles.forEachIndexed { idx, (bx, by, r0) ->
         val r = r0 * pulse
         drawCircle(color = Color.White.copy(alpha = 0.92f), radius = r, center = Offset(bx, by))
@@ -881,15 +881,15 @@ private fun DrawScope.drawEyes(st: BunnyAnimState) {
     // Eyebrows (the left one lifts while thinking).
     drawLine(
         color = INK.copy(alpha = 0.9f),
-        start = Offset(126f, 149f - thinkLift - happyLift),
-        end = Offset(157f, 142f - thinkLift * 0.4f - happyLift),
+        start = Offset(128f, 146f - thinkLift - happyLift),
+        end = Offset(157f, 143f - thinkLift * 0.4f - happyLift),
         strokeWidth = 5f,
         cap = StrokeCap.Round
     )
     drawLine(
         color = INK.copy(alpha = 0.9f),
         start = Offset(203f, 143f - happyLift),
-        end = Offset(234f, 149f - happyLift),
+        end = Offset(232f, 146f - happyLift),
         strokeWidth = 5f,
         cap = StrokeCap.Round
     )
